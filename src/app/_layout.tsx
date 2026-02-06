@@ -1,3 +1,4 @@
+import { FavoritesProvider } from "@/components/favorites-context";
 import { ThemeProvider } from "@/components/theme-provider";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { Tabs as WebTabs } from "expo-router/tabs";
@@ -7,7 +8,9 @@ import { Platform, useWindowDimensions } from "react-native";
 export default function Layout() {
   return (
     <ThemeProvider>
-      <TabsLayout />
+      <FavoritesProvider>
+        <TabsLayout />
+      </FavoritesProvider>
     </ThemeProvider>
   );
 }
@@ -41,17 +44,12 @@ function WebTabsLayout() {
       }}
     >
       <WebTabs.Screen
-        name="index"
+        name="(salads,favorites)"
         options={{
-          title: "Home",
-          tabBarIcon: (props) => <MaterialIcons {...props} name="home" />,
-        }}
-      />
-      <WebTabs.Screen
-        name="info"
-        options={{
-          title: "Info",
-          tabBarIcon: (props) => <MaterialIcons {...props} name="info" />,
+          title: "Salads",
+          tabBarIcon: (props) => (
+            <MaterialIcons {...props} name="restaurant" />
+          ),
         }}
       />
     </WebTabs>
@@ -61,24 +59,38 @@ function WebTabsLayout() {
 function NativeTabsLayout() {
   return (
     <NativeTabs>
-      <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
+      <NativeTabs.Trigger name="(salads,favorites)" href="/">
+        <NativeTabs.Trigger.Label>Salads</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           {...Platform.select({
-            ios: { sf: { default: "house", selected: "house.fill" } },
+            ios: {
+              sf: { default: "leaf", selected: "leaf.fill" },
+            },
             default: {
-              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="home" />,
+              src: (
+                <NativeTabs.Trigger.VectorIcon
+                  family={MaterialIcons}
+                  name="restaurant"
+                />
+              ),
             },
           })}
         />
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="info">
-        <NativeTabs.Trigger.Label>Info</NativeTabs.Trigger.Label>
+      <NativeTabs.Trigger name="(salads,favorites)" href="/favorites">
+        <NativeTabs.Trigger.Label>Favorites</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           {...Platform.select({
-            ios: { sf: "cursorarrow.rays" },
+            ios: {
+              sf: { default: "heart", selected: "heart.fill" },
+            },
             default: {
-              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="info" />,
+              src: (
+                <NativeTabs.Trigger.VectorIcon
+                  family={MaterialIcons}
+                  name="favorite"
+                />
+              ),
             },
           })}
         />
